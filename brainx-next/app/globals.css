@@ -1,0 +1,1839 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/** import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/web/variable/pretendardvariable-dynamic-subset.min.css");*/
+
+:root {
+  --brainx-desktop-top-inset: 0px;
+  --bg: 17 16 42;
+  --bg2: 20 19 46;
+  --surface: 22 21 48;
+  --surface2: 30 29 58;
+  --primary: 79 142 247;
+  --accent: 123 122 238;
+  --cyan: 167 139 250;
+  --txt: 242 246 255;
+  --txt2: 188 204 228;
+  --txt3: 145 170 210;
+  --border: 176 190 218;
+  --font-sans: "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+html.light {
+  --bg: 236 238 255;
+  --bg2: 255 255 255;
+  --surface: 255 255 255;
+  --surface2: 244 243 255;
+  --primary: 79 142 247;
+  --accent: 123 122 238;
+  --cyan: 167 139 250;
+  --txt: 15 23 42;
+  --txt2: 71 85 105;
+  --txt3: 148 163 184;
+  --border: 228 225 255;
+  color-scheme: light;
+}
+
+.universe-theme {
+  --bg: 17 16 42;
+  --bg2: 20 19 46;
+  --surface: 22 21 48;
+  --surface2: 30 29 58;
+  --primary: 79 142 247;
+  --accent: 123 122 238;
+  --cyan: 167 139 250;
+  --txt: 242 246 255;
+  --txt2: 188 204 228;
+  --txt3: 145 170 210;
+  --border: 176 190 218;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: rgb(var(--bg));
+  color: rgb(var(--txt));
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.brainx-desktop body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--brainx-desktop-top-inset);
+  background: rgb(var(--bg2) / 0.9);
+  border-bottom: 1px solid rgb(var(--border) / 0.35);
+  backdrop-filter: blur(18px);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.brainx-desktop-drag-region {
+  display: none;
+}
+
+.brainx-desktop .brainx-desktop-drag-region {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 140px;
+  height: var(--brainx-desktop-top-inset);
+  -webkit-app-region: drag;
+  user-select: none;
+  z-index: 16;
+}
+
+.brainx-desktop .brainx-app-shell {
+  padding-top: var(--brainx-desktop-top-inset);
+}
+
+::selection {
+  background: rgb(var(--primary) / 0.3);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.scroll {
+  scrollbar-gutter: stable;
+}
+
+.scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  background: rgb(var(--border) / 0.8);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--txt3) / 0.9);
+  background-clip: content-box;
+}
+
+.scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ── 탭바 가로 스크롤 — Obsidian/Notion 스타일: 기본 상태에서는 거의 안 보이고
+   호버 중일 때만 아주 얇고 옅은 thumb가 살짝 나타난다. 탭 높이/레이아웃에는 영향 없음
+   (스크롤바는 콘텐츠 박스 바깥의 별도 레이어라 height만 차지, 탭 자체 높이는 그대로). */
+.scroll-x-thin {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.scroll-x-thin:hover {
+  scrollbar-color: rgb(var(--border) / 0.5) transparent;
+}
+
+.scroll-x-thin::-webkit-scrollbar {
+  height: 3px;
+}
+
+.scroll-x-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-x-thin::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.scroll-x-thin:hover::-webkit-scrollbar-thumb {
+  background: rgb(var(--border) / 0.5);
+}
+
+.scroll-x-thin::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--txt3) / 0.7);
+}
+
+/* ── /notes 워크스페이스 전용 얇은 스크롤(세로/가로 공용) — 노트 본문, 노트 탐색기,
+   우측 컨텍스트 패널, Quick Switcher에서 사용. 기존 .scroll(앱 전역, 10px 항상 표시)은
+   다른 화면(채팅/그래프/랜딩 등)에 영향을 주지 않기 위해 그대로 두고, /notes 쪽 컴포넌트만
+   이 클래스로 옮겼다. 기본 상태에서 thumb가 거의 안 보이게 해서, 텍스트 드래그 선택 중
+   스크롤바 가장자리를 실수로 붙잡는 충돌 가능성도 함께 줄인다(두껍고 항상 보이는 thumb일수록
+   본문 우측 가까이에서 드래그할 때 스크롤바를 잡기 쉬워진다). */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  scrollbar-gutter: stable;
+}
+
+.scroll-thin:hover {
+  scrollbar-color: rgb(var(--border) / 0.5) transparent;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.scroll-thin:hover::-webkit-scrollbar-thumb {
+  background: rgb(var(--border) / 0.5);
+}
+
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--txt3) / 0.7);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.glass {
+  background-color: rgb(var(--surface) / 0.9);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02));
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgb(var(--border) / 0.3);
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.2);
+}
+
+.card {
+  background: rgb(var(--surface) / 1);
+  border: 1px solid rgb(var(--border) / 0.55);
+  backdrop-filter: blur(12px);
+}
+
+html.light .card {
+  background: rgb(var(--surface) / 1);
+  box-shadow: 0 8px 30px -18px rgba(15, 23, 42, 0.25);
+}
+
+.aurora b {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.5;
+  animation: drift 22s ease-in-out infinite;
+}
+
+.aurora b:nth-child(1) {
+  width: 46vw;
+  height: 46vw;
+  left: -8vw;
+  top: -12vw;
+  background: rgb(var(--primary));
+  opacity: 0.28;
+}
+
+.aurora b:nth-child(2) {
+  width: 40vw;
+  height: 40vw;
+  right: -10vw;
+  top: -6vw;
+  background: rgb(var(--accent));
+  opacity: 0.25;
+  animation-delay: -6s;
+}
+
+.aurora b:nth-child(3) {
+  width: 34vw;
+  height: 34vw;
+  left: 30vw;
+  bottom: -18vw;
+  background: rgb(var(--cyan));
+  opacity: 0.16;
+  animation-delay: -12s;
+}
+
+html.light .aurora b {
+  opacity: 0.18 !important;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(var(--border) / 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--border) / 0.18) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, rgb(var(--txt)) 0%, rgb(var(--primary)) 55%, rgb(var(--accent)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fade-up {
+  animation: fadeUp 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-route] {
+  animation: routeIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stream-caret::after {
+  content: "▍";
+  margin-left: 1px;
+  animation: blink 1s steps(2) infinite;
+  color: rgb(var(--primary));
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgb(var(--surface2) / 0.5) 25%, rgb(var(--border) / 0.55) 37%, rgb(var(--surface2) / 0.5) 63%);
+  background-size: 400% 100%;
+  animation: sh 1.4s ease infinite;
+}
+
+.logo-orb {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--cyan)));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 18px 36px -24px rgb(var(--accent) / 0.65);
+}
+
+.orb-ring,
+.orb-ring2 {
+  position: absolute;
+  inset: -6px;
+  border-radius: 24px;
+  border: 2px solid rgb(var(--accent) / 0.25);
+  animation: ringPulse 2.4s ease-out infinite;
+}
+
+.orb-ring2 {
+  inset: -12px;
+  border-width: 1.5px;
+  border-color: rgb(var(--accent) / 0.1);
+  animation-delay: 0.6s;
+}
+
+.msg-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.msg-label {
+  position: relative;
+  overflow: hidden;
+  height: 22px;
+}
+
+.msg-inner {
+  display: flex;
+  flex-direction: column;
+  animation: textSlide 9s steps(1) infinite;
+}
+
+.msg-inner span {
+  height: 22px;
+  line-height: 22px;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgb(var(--accent) / 0.95);
+  letter-spacing: -0.01em;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: rgb(var(--accent));
+  animation: dotAnim 1.5s ease-in-out infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.44s;
+}
+
+.progress-wrap {
+  width: min(200px, 72vw);
+  height: 3px;
+  background: rgb(var(--accent) / 0.12);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--cyan)));
+  animation: indeterminate 2s ease-in-out infinite;
+  transform-origin: left;
+}
+
+.hint {
+  font-size: 12px;
+  color: rgb(var(--accent) / 0.5);
+  letter-spacing: 0.01em;
+}
+
+.prose-bx h2 {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: rgb(var(--txt));
+}
+
+.prose-bx p,
+.prose-bx li {
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: rgb(var(--txt2));
+}
+
+.prose-bx ul {
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+}
+
+.prose-bx strong,
+.prose-bx b {
+  color: rgb(var(--txt));
+}
+
+/* ── 공유 노트 렌더링 영역 ──────────────────────────────────── */
+.share-content { color: rgb(var(--txt2)); line-height: 1.8; }
+.share-content > * + * { margin-top: 0.75rem; }
+.share-content h1 { margin: 2rem 0 0.75rem; font-size: 1.75rem; font-weight: 800; color: rgb(var(--txt)); letter-spacing: -0.02em; line-height: 1.25; }
+.share-content h2 { margin: 1.75rem 0 0.6rem; font-size: 1.3rem; font-weight: 700; color: rgb(var(--txt)); }
+.share-content h3 { margin: 1.4rem 0 0.5rem; font-size: 1.1rem; font-weight: 600; color: rgb(var(--txt)); }
+.share-content h4 { margin: 1.2rem 0 0.4rem; font-size: 1rem; font-weight: 600; color: rgb(var(--txt)); }
+.share-content p { margin: 0.5rem 0; font-size: 1rem; }
+.share-content ul { margin: 0.5rem 0; padding-left: 1.5rem; list-style-type: disc; }
+.share-content ol { margin: 0.5rem 0; padding-left: 1.5rem; list-style-type: decimal; }
+.share-content li { margin: 0.25rem 0; font-size: 1rem; }
+.share-content strong, .share-content b { font-weight: 600; color: rgb(var(--txt)); }
+.share-content em { font-style: italic; }
+.share-content s { text-decoration: line-through; opacity: 0.6; }
+.share-content blockquote { border-left: 3px solid rgb(var(--primary) / 0.5); padding-left: 1rem; margin: 1rem 0; color: rgb(var(--txt3)); font-style: italic; }
+.share-content code { font-family: ui-monospace, monospace; font-size: 0.875rem; background: rgb(var(--surface2)); border-radius: 4px; padding: 0.1em 0.35em; color: rgb(var(--accent)); }
+.share-content pre { margin: 1rem 0; background: rgb(var(--surface2)); border-radius: 8px; padding: 1rem 1.25rem; overflow-x: auto; }
+.share-content pre code { background: none; padding: 0; font-size: 0.85rem; color: rgb(var(--txt2)); }
+.share-content hr { margin: 1.5rem 0; border: none; border-top: 1px solid rgb(var(--border) / 0.25); }
+.share-content a { color: rgb(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
+.share-content a:hover { opacity: 0.8; }
+.share-content a[data-brainx-note] { color: rgb(var(--txt3)); text-decoration: none; background: rgb(var(--surface2)); border-radius: 4px; padding: 0.1em 0.5em; font-size: 0.875rem; cursor: default; }
+.share-content .wiki-share-link { color: rgb(var(--primary)); text-decoration: none; background: rgb(var(--primary) / 0.08); border-radius: 4px; padding: 0.1em 0.4em; font-size: 0.9em; }
+.share-content .wiki-share-link:hover { background: rgb(var(--primary) / 0.16); }
+.share-content .wiki-link-badge { color: rgb(var(--txt3)); background: rgb(var(--surface2)); border-radius: 4px; padding: 0.1em 0.4em; font-size: 0.9em; cursor: default; }
+.share-content [data-tag-node] { display: inline-flex; align-items: center; color: rgb(var(--primary)); background: rgb(var(--primary) / 0.1); border: 1px solid rgb(var(--primary) / 0.2); border-radius: 9999px; padding: 0.1em 0.55em; font-size: 0.85em; font-weight: 500; }
+
+/* 토글 블록(processHtml의 convertToggleBlocks가 <details>/<summary>로 변환) */
+.share-content details.share-toggle { margin: 0.5rem 0; }
+.share-content details.share-toggle > summary { cursor: pointer; font-weight: 500; color: rgb(var(--txt)); padding: 0.2rem 0; list-style: revert; }
+.share-content details.share-toggle > summary:hover { color: rgb(var(--primary)); }
+.share-content .share-toggle-content { margin: 0.4rem 0 0.4rem 1.1rem; padding-left: 0.75rem; border-left: 2px solid rgb(var(--border) / 0.25); }
+
+/* PDF/HTML 임베드(processHtml이 <iframe>으로 직접 채움), PPT는 첫 슬라이드 미리보기 + 다운로드 */
+.share-content .share-file-block { margin: 1rem 0; border-radius: 8px; overflow: hidden; border: 1px solid rgb(var(--border) / 0.25); }
+.share-content .share-file-frame { width: 100%; height: 70vh; border: none; display: block; background: rgb(var(--surface2)); }
+.share-content .share-ppt-block { padding: 0.75rem; background: rgb(var(--surface2)); text-align: center; }
+.share-content .share-ppt-preview { max-width: 100%; border-radius: 6px; }
+.share-content .share-file-link { display: inline-block; margin-top: 0.6rem; font-size: 0.875rem; }
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(4vw, 3vh) scale(1.08);
+  }
+  66% {
+    transform: translate(-3vw, -2vh) scale(0.96);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes routeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes sh {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* 목차 클릭 → heading으로 스크롤 직후 잠깐 띄워주는 강조 효과(NoteEditor.tsx scrollToHeading) */
+@keyframes headingFlash {
+  0% {
+    background-color: rgb(var(--primary) / 0.22);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.brainx-heading-flash {
+  animation: headingFlash 900ms ease-out;
+  border-radius: 0.25rem;
+}
+
+@keyframes ringPulse {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes textSlide {
+  0% {
+    transform: translateY(0);
+  }
+  33.33% {
+    transform: translateY(-22px);
+  }
+  66.66% {
+    transform: translateY(-44px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes dotAnim {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    background: rgb(var(--accent) / 0.45);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateY(-7px) scale(1.15);
+    background: rgb(var(--accent));
+    opacity: 1;
+  }
+}
+
+@keyframes indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.4);
+  }
+  50% {
+    transform: translateX(60%) scaleX(0.6);
+  }
+  100% {
+    transform: translateX(200%) scaleX(0.4);
+  }
+}
+
+/* Planet Node Styles */
+.planet-halo {
+  background: rgb(var(--node-color) / 0.1);
+  transform: scale(2.6);
+  transition: transform 0.15s;
+}
+
+.planet-atmosphere {
+  background: radial-gradient(circle, rgb(var(--node-color) / 0.4) 0%, rgb(var(--node-color) / 0.12) 50%, transparent 72%);
+  filter: blur(5px);
+  transition: opacity 0.15s;
+}
+
+.planet-body-2d {
+  background: rgb(var(--node-color));
+  border: var(--stroke-width) solid rgb(255 255 255 / 0.6);
+  transition: border 0.15s, box-shadow 0.15s;
+}
+
+.planet-body-2d-active {
+  box-shadow: 0 0 12px rgb(var(--node-color) / 0.6);
+}
+
+.planet-body-universe {
+  background: radial-gradient(ellipse at 32% 26%,
+    rgba(255,255,255,0.95) 0%,
+    rgb(var(--node-color)) 20%,
+    rgb(var(--node-color)) 60%,
+    rgba(50, 0, 216, 0.7) 100%
+  );
+  border: var(--stroke-width) solid rgb(var(--node-color) / 0.85);
+  box-shadow: inset -8px -8px 16px rgba(0,0,0,0.33),
+              inset 3px 3px 8px rgba(255,255,255,0.2),
+              0 0 var(--glow-size) rgb(var(--node-color) / 0.3);
+  transition: border 0.15s, box-shadow 0.15s;
+}
+
+.planet-highlight {
+  top: 6%;
+  left: 12%;
+  width: 48%;
+  height: 40%;
+  background: radial-gradient(ellipse at 38% 32%, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.18) 50%, transparent 100%);
+  filter: blur(0.5px);
+}
+
+.planet-rim-light {
+  bottom: 4%;
+  right: 8%;
+  width: 35%;
+  height: 22%;
+  background: radial-gradient(ellipse, rgb(var(--node-color) / 0.5) 0%, transparent 100%);
+  filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora b,
+  .fade-up,
+  [data-route],
+  .stream-caret::after,
+  .shimmer {
+    animation: none !important;
+  }
+}
+
+/* ── TipTap Editor ─────────────────────────────────── */
+.tiptap-content .ProseMirror {
+  outline: none;
+  min-height: 280px;
+}
+
+/* Light-mode variant — Notion-style clean look */
+.tiptap-content--light .ProseMirror p,
+.tiptap-content--light .ProseMirror li {
+  color: #475569;
+  line-height: 1.85;
+}
+
+.tiptap-content--light .ProseMirror h1,
+.tiptap-content--light .ProseMirror h2,
+.tiptap-content--light .ProseMirror h3 {
+  color: #0f172a;
+}
+
+.tiptap-content--light .ProseMirror strong {
+  color: #0f172a;
+}
+
+.tiptap-content--light .ProseMirror blockquote {
+  border-left-color: #2563eb;
+  color: #64748b;
+}
+
+/* Placeholder in light mode */
+.tiptap-content--light .ProseMirror .is-editor-empty::before {
+  color: #94a3b8;
+}
+
+.tiptap-content .ProseMirror > * + * {
+  margin-top: 0.5em;
+}
+
+.tiptap-content .ProseMirror p {
+  line-height: 1.75;
+  color: rgb(var(--txt2));
+}
+
+.tiptap-content .ProseMirror h1 {
+  font-size: 1.75em;
+  font-weight: 700;
+  margin-top: 1.25em;
+  color: rgb(var(--txt));
+}
+
+.tiptap-content .ProseMirror h2 {
+  font-size: 1.35em;
+  font-weight: 600;
+  margin-top: 1em;
+  color: rgb(var(--txt));
+}
+
+.tiptap-content .ProseMirror h3 {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-top: 0.875em;
+  color: rgb(var(--txt));
+}
+
+.tiptap-content .ProseMirror ul,
+.tiptap-content .ProseMirror ol {
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+
+.tiptap-content .ProseMirror ul {
+  list-style-type: disc;
+}
+
+.tiptap-content .ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.tiptap-content .ProseMirror li {
+  line-height: 1.7;
+  color: rgb(var(--txt2));
+}
+
+.tiptap-content .ProseMirror strong {
+  font-weight: 700;
+  color: rgb(var(--txt));
+}
+
+.tiptap-content .ProseMirror em {
+  font-style: italic;
+}
+
+.tiptap-content .ProseMirror blockquote {
+  border-left: 3px solid rgb(var(--primary) / 0.6);
+  padding-left: 1em;
+  margin: 0.75em 0;
+  color: rgb(var(--txt2));
+}
+
+.tiptap-content .ProseMirror code {
+  background: rgb(var(--surface2));
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.875em;
+}
+
+.tiptap-content .ProseMirror pre {
+  background: rgb(var(--surface2));
+  border-radius: 8px;
+  padding: 1em;
+  overflow-x: auto;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.875em;
+}
+
+.tiptap-content .ProseMirror .is-editor-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: rgb(var(--txt3));
+  pointer-events: none;
+  height: 0;
+}
+
+/* ── TipTap Note Content (BrainX Note Demo) ───── */
+.tiptap-note-content .ProseMirror {
+  outline: none;
+  min-height: 300px;
+  max-width: 72ch;
+  /* 문서 전체 타이포그래피 설정(--note-fs-*)이 지정되지 않으면 14px로 폴백 */
+  font-size: var(--note-fs-body, 14px);
+  font-family: var(--note-font-family, inherit);
+  line-height: 1.8;
+  color: rgb(var(--txt2));
+}
+
+.tiptap-note-content .ProseMirror > * + * {
+  margin-top: 0.55em;
+}
+
+.tiptap-note-content .ProseMirror p {
+  line-height: 1.8;
+  color: rgb(var(--txt2));
+}
+
+.tiptap-note-content .ProseMirror h1 {
+  /* --note-fs-h1이 설정되면 절대 px값(예: "38px")으로 덮어쓰고, 아니면 본문(em 기준) 대비
+     기존 비율(1.8배)을 그대로 유지 — 본문 font-size가 바뀌면 em 단위라 자동으로 같이 커진다 */
+  font-size: var(--note-fs-h1, 1.8em);
+  font-weight: 700;
+  /* margin-top이 1.4em(heading 자신의 큰 폰트 기준이라 실제로는 본문의 2배 이상)이라, "# "를
+     입력해 그 줄이 heading으로 바뀌는 순간 지금 쓰던 줄 자체가 그 여백만큼 아래로 밀려 보이는
+     문제가 있었다(아래쪽 여백은 그대로 둬도 문제 없음 — 그 줄이 움직이는 게 아니라 다음
+     내용이 밀리는 것뿐이라 자연스러움). Notion처럼 위쪽은 좁게 좁힌다. */
+  margin-top: 0.3em;
+  margin-bottom: 0.2em;
+  color: rgb(var(--txt));
+  letter-spacing: -0.02em;
+}
+
+.tiptap-note-content .ProseMirror h2 {
+  font-size: var(--note-fs-h2, 1.35em);
+  font-weight: 600;
+  margin-top: 0.3em;
+  margin-bottom: 0.15em;
+  color: rgb(var(--txt));
+}
+
+.tiptap-note-content .ProseMirror h3 {
+  font-size: var(--note-fs-h3, 1.1em);
+  font-weight: 600;
+  margin-top: 0.25em;
+  color: rgb(var(--txt));
+}
+
+.tiptap-note-content .ProseMirror h4 {
+  font-size: 0.95em;
+  font-weight: 600;
+  margin-top: 0.9em;
+  color: rgb(var(--txt2));
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tiptap-note-content .ProseMirror ul,
+.tiptap-note-content .ProseMirror ol {
+  padding-left: 1.6em;
+  margin: 0.4em 0;
+}
+
+.tiptap-note-content .ProseMirror ul {
+  list-style-type: disc;
+}
+
+.tiptap-note-content .ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.tiptap-note-content .ProseMirror li {
+  line-height: 1.75;
+  color: rgb(var(--txt2));
+  margin: 0.1em 0;
+}
+
+.tiptap-note-content .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.2em;
+}
+
+.tiptap-note-content .ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+}
+
+.tiptap-note-content .ProseMirror ul[data-type="taskList"] li > label {
+  display: flex;
+  align-items: center;
+  margin-top: 0.3em;
+  user-select: none;
+}
+
+.tiptap-note-content .ProseMirror ul[data-type="taskList"] li > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tiptap-note-content .ProseMirror ul[data-type="taskList"] input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  accent-color: rgb(var(--primary));
+}
+
+.tiptap-note-content .ProseMirror ul[data-type="taskList"] li[data-checked="true"] > div {
+  color: rgb(var(--txt3));
+  text-decoration: line-through;
+  text-decoration-color: rgb(var(--txt3) / 0.6);
+}
+
+.tiptap-note-content .ProseMirror[contenteditable="false"] ul[data-type="taskList"] input[type="checkbox"] {
+  cursor: default;
+  pointer-events: none;
+}
+
+.tiptap-note-content .ProseMirror strong,
+.tiptap-note-content .ProseMirror b {
+  /* color는 지정하지 않음: Color/TextStyle mark(<span style="color:...">)가
+     strong의 상위 또는 하위 어느 쪽에 위치하든 직접 지정한 color가 항상
+     이 규칙에 의해 덮어써지는 문제(Bold+글자색 동시 적용 불가)를 방지한다. */
+  font-weight: 700;
+}
+
+.tiptap-note-content .ProseMirror em {
+  font-style: italic;
+}
+
+.tiptap-note-content .ProseMirror s {
+  opacity: 0.6;
+}
+
+.tiptap-note-content .ProseMirror blockquote {
+  border-left: 3px solid rgb(var(--primary) / 0.5);
+  padding-left: 1em;
+  margin: 0.75em 0 0.75em 0;
+  color: rgb(var(--txt3));
+  font-style: italic;
+}
+
+.tiptap-note-content .ProseMirror hr {
+  border: none;
+  border-top: 1px solid rgb(var(--border) / 0.5);
+  margin: 1.5em 0;
+}
+
+.tiptap-note-content .ProseMirror code {
+  background: rgb(var(--surface2));
+  border-radius: 4px;
+  padding: 0.12em 0.4em;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 0.85em;
+  color: rgb(var(--cyan));
+}
+
+.tiptap-note-content .ProseMirror pre {
+  margin: 0.5em 0;
+  background: transparent;
+}
+
+.tiptap-note-content .ProseMirror .is-editor-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: rgb(var(--txt3));
+  pointer-events: none;
+  height: 0;
+}
+
+/* ── 표(Table) — .tableWrapper/.column-resize-handle/.selectedCell/.resize-cursor는
+   @tiptap/extension-table이 자동으로 붙이는 고정 클래스명(설정 불가)이라 반드시 스타일이
+   필요하다. */
+.tiptap-note-content .ProseMirror .tableWrapper {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.75em 0;
+  border-radius: 0.55rem;
+}
+
+.tiptap-note-content .ProseMirror table.note-table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  color: rgb(var(--txt2));
+  background: rgb(var(--surface) / 0.45);
+}
+
+.tiptap-note-content .ProseMirror table.note-table td,
+.tiptap-note-content .ProseMirror table.note-table th {
+  border: 1px solid rgb(var(--border) / 0.82);
+  padding: 0.45em 0.65em;
+  vertical-align: top;
+  position: relative;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.tiptap-note-content .ProseMirror table.note-table th {
+  background: rgb(var(--surface2) / 0.92);
+  color: rgb(var(--txt));
+  font-weight: 650;
+  text-align: left;
+}
+
+/* 이전에는 hover된 셀의 행 전체 + 열 전체(:has() + :nth-child 20열 분량)가 함께 강조되어
+   과한 시각 효과였다 — 현재 셀 하나만 옅게 표시하는 것으로 단순화했다. */
+.tiptap-note-content .ProseMirror table.note-table :is(td, th):hover {
+  box-shadow: inset 0 0 0 999px rgb(var(--primary) / 0.05);
+}
+
+/* 표 전체 크기. "맞춤"/"원본"은 순수 CSS로 처리한다. 50/75/125/150%·사용자 지정은 표에
+   <img>의 naturalWidth 같은 고정값이 없어 CSS만으로 "원본 폭 기준 비율"을 계산할 수
+   없으므로, BrainXTableView(NoteEditor.tsx)가 원본 폭을 측정해 인라인 style.width/minWidth로
+   직접 적용한다 — 그래서 percent 프리셋용 규칙은 여기 없다. 확대한 폭은 .tableWrapper
+   안에서만 스크롤된다. */
+.tiptap-note-content .ProseMirror table.note-table[data-width-mode="fit"] { width: 100%; }
+.tiptap-note-content .ProseMirror table.note-table[data-width-mode="original"] {
+  width: max-content !important;
+  min-width: max-content !important;
+}
+
+.tiptap-note-content .ProseMirror .tableWrapper:has(table.note-table[data-align="center"]) table.note-table { margin-inline: auto; }
+.tiptap-note-content .ProseMirror .tableWrapper:has(table.note-table[data-align="right"]) table.note-table { margin-left: auto; }
+
+.tiptap-note-content .ProseMirror table.note-table[data-border-width="2"] :is(td, th) { border-width: 2px; }
+.tiptap-note-content .ProseMirror table.note-table[data-border-width="3"] :is(td, th) { border-width: 3px; }
+
+.tiptap-note-content .ProseMirror table.note-table[data-table-color="blue"] td { background: rgb(59 130 246 / 0.055); }
+.tiptap-note-content .ProseMirror table.note-table[data-table-color="blue"] th { background: rgb(59 130 246 / 0.16); }
+.tiptap-note-content .ProseMirror table.note-table[data-table-color="emerald"] td { background: rgb(16 185 129 / 0.055); }
+.tiptap-note-content .ProseMirror table.note-table[data-table-color="emerald"] th { background: rgb(16 185 129 / 0.16); }
+.tiptap-note-content .ProseMirror table.note-table[data-table-color="amber"] td { background: rgb(245 158 11 / 0.055); }
+.tiptap-note-content .ProseMirror table.note-table[data-table-color="amber"] th { background: rgb(245 158 11 / 0.16); }
+.tiptap-note-content .ProseMirror table.note-table[data-table-color="rose"] td { background: rgb(244 63 94 / 0.055); }
+.tiptap-note-content .ProseMirror table.note-table[data-table-color="rose"] th { background: rgb(244 63 94 / 0.16); }
+
+/* 셀 단위 배경색·정렬. 표 전체 색([data-table-color])과 같은 specificity라 소스 순서상
+   이 블록을 더 뒤에 둬서 셀 지정이 표 전체 색을 이기게 한다. */
+.tiptap-note-content .ProseMirror table.note-table td[data-cell-bg="yellow"],
+.tiptap-note-content .ProseMirror table.note-table th[data-cell-bg="yellow"] { background: rgb(234 179 8 / 0.22); }
+.tiptap-note-content .ProseMirror table.note-table td[data-cell-bg="green"],
+.tiptap-note-content .ProseMirror table.note-table th[data-cell-bg="green"] { background: rgb(16 185 129 / 0.22); }
+.tiptap-note-content .ProseMirror table.note-table td[data-cell-bg="blue"],
+.tiptap-note-content .ProseMirror table.note-table th[data-cell-bg="blue"] { background: rgb(59 130 246 / 0.22); }
+.tiptap-note-content .ProseMirror table.note-table td[data-cell-bg="gray"],
+.tiptap-note-content .ProseMirror table.note-table th[data-cell-bg="gray"] { background: rgb(148 163 184 / 0.26); }
+
+.tiptap-note-content .ProseMirror table.note-table :is(td, th)[data-cell-align="center"] { text-align: center; }
+.tiptap-note-content .ProseMirror table.note-table :is(td, th)[data-cell-align="right"] { text-align: right; }
+
+/* 셀 선택 표시 — 셀 자체의 background-color로만 표시하면 셀 배경색([data-cell-bg])이 지정된
+   셀에서는 CSS specificity상 배경색 규칙이 이겨서 선택이 거의 안 보이는 문제가 있었다(둘 다
+   .selectedCell/[data-cell-bg]가 background 속성을 다투는 구조). ::after로 별도 페인트 레이어를
+   덧씌우면 background-color와 전혀 경쟁하지 않아 셀 배경색 유무와 무관하게 항상 또렷하게
+   보인다 — outline도 같이 둬서 "드래그로 선택됐다"는 인지가 한눈에 들어오게 한다. */
+.tiptap-note-content .ProseMirror table.note-table .selectedCell {
+  position: relative;
+}
+.tiptap-note-content .ProseMirror table.note-table .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--primary) / 0.28);
+  outline: 1.5px solid rgb(var(--primary) / 0.85);
+  outline-offset: -1px;
+  pointer-events: none;
+}
+
+/* 표 테두리/래퍼 클릭으로 표 전체가 NodeSelection으로 선택됐을 때(NoteEditor.tsx의
+   handleClickOn/BrainXTableView.selectNode) — 셀 단위 선택(.selectedCell)과 구분되는
+   표 전체 outline. */
+.tiptap-note-content .ProseMirror table.note-table[data-node-selected="true"] {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 2px;
+}
+
+/* 표 전체 선택용 그립(BrainXTableView) — border-collapse라 표 안에는 "셀이 아닌" 픽셀이
+   없어서 테두리 자체를 클릭 타겟으로 쓸 수 없다. 좌상단 바깥에 작게 떠 있다가 표에 마우스를
+   올리면(또는 이미 선택된 상태면) 보이고, 클릭하면 표 전체가 NodeSelection으로 선택된다. */
+.tiptap-note-content .ProseMirror .note-table-grip {
+  position: absolute;
+  top: -11px;
+  left: -11px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1.5px solid rgb(var(--border) / 0.8);
+  background: rgb(var(--surface));
+  color: rgb(var(--txt2));
+  opacity: 0;
+  transform: scale(0.9);
+  cursor: grab;
+  z-index: 5;
+  padding: 0;
+  box-shadow: 0 2px 6px -1px rgba(2, 6, 23, 0.25);
+  transition: opacity 0.12s, color 0.12s, border-color 0.12s, background-color 0.12s, transform 0.12s, box-shadow 0.12s;
+}
+.tiptap-note-content .ProseMirror .tableWrapper:hover .note-table-grip,
+.tiptap-note-content .ProseMirror table.note-table[data-node-selected="true"] ~ .note-table-grip {
+  opacity: 1;
+  transform: scale(1);
+}
+.tiptap-note-content .ProseMirror .note-table-grip:hover {
+  color: #ffffff;
+  background: rgb(var(--primary));
+  border-color: rgb(var(--primary));
+  box-shadow: 0 4px 10px -2px rgb(var(--primary) / 0.5);
+}
+.tiptap-note-content .ProseMirror .note-table-grip:active {
+  cursor: grabbing;
+  transform: scale(0.96);
+}
+
+.tiptap-note-content .ProseMirror table.note-table .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: -2px;
+  width: 4px;
+  background: rgb(var(--primary) / 0.5);
+  pointer-events: none;
+}
+
+.tiptap-note-content .ProseMirror.resize-cursor {
+  cursor: col-resize;
+}
+
+.tiptap-note-content .ProseMirror[contenteditable="false"] .column-resize-handle {
+  display: none;
+}
+
+html.light .tiptap-note-content .ProseMirror table.note-table :is(td, th) {
+  border-color: rgb(var(--border));
+}
+
+/* Light mode overrides */
+.tiptap-note-content--light .ProseMirror {
+  color: #374151;
+}
+
+.tiptap-note-content--light .ProseMirror p,
+.tiptap-note-content--light .ProseMirror li {
+  color: #4b5563;
+}
+
+.tiptap-note-content--light .ProseMirror h1,
+.tiptap-note-content--light .ProseMirror h2,
+.tiptap-note-content--light .ProseMirror h3,
+.tiptap-note-content--light .ProseMirror h4 {
+  color: #111827;
+}
+
+.tiptap-note-content--light .ProseMirror blockquote {
+  border-left-color: #2563eb;
+  color: #6b7280;
+}
+
+.tiptap-note-content--light .ProseMirror code {
+  background: #f1f5f9;
+  color: #0369a1;
+}
+
+.tiptap-note-content--light .ProseMirror hr {
+  border-top-color: #e2e8f0;
+}
+
+.tiptap-note-content--light .ProseMirror .is-editor-empty::before {
+  color: #9ca3af;
+}
+
+/* ── Split Demo Live Preview Editor ─────────────────────────── */
+/* tiptap-note-content 상속 + split pane 전용 오버라이드           */
+
+.split-pane-editor.tiptap-note-content .ProseMirror {
+  min-height: 0;
+  max-width: none;
+  /* 이 셀렉터가 .tiptap-note-content .ProseMirror보다 specificity가 높아 그냥 font-size를
+     박아두면 문서 기본 타이포그래피(--note-fs-body)가 적용돼도 항상 14px로 덮어써진다 —
+     여기도 같은 var()로 맞춰 폴백(14px)은 유지하면서 설정값이 있으면
+     반영되게 한다 */
+  font-size: var(--note-fs-body, 14px);
+  line-height: 1.85;
+}
+
+.split-pane-editor.tiptap-note-content .ProseMirror[contenteditable="true"] {
+  cursor: text;
+}
+
+.split-pane-editor.tiptap-note-content .ProseMirror[contenteditable="false"] {
+  cursor: default;
+  user-select: text;
+}
+
+/* ── 헤딩의 "#"+공백 — 진짜 편집 가능한 텍스트(decoration 위젯 아님) ───────────
+   "## "가 decoration 위젯이던 이전 방식은 그 영역에 커서를 둘 수 없었다(비편집 영역) — 이제는
+   실제 텍스트라 클릭/화살표/Backspace/Delete가 전부 네이티브로 동작한다. Obsidian Live
+   Preview처럼 커서가 그 줄에 있을 때만 보이고(.md-heading-syntax) 그 외에는 숨긴다
+   (.md-heading-syntax-hidden) — 어느 클래스가 적용될지는 NoteEditor.tsx의
+   computeLivePreviewDecorations가 cursorInside로 판정한다. display:none으로 숨겨도 실제
+   텍스트는 그대로 남아있어 그 줄 어디를 클릭하든(숨겨진 "#" 자리 포함) 정상적으로 그 줄
+   안의 가까운 위치에 캐럿이 놓이고, 그 결과 cursorInside가 true가 되며 다시 보인다. */
+.split-pane-editor .ProseMirror .md-heading-syntax {
+  opacity: 0.4;
+  font-weight: 500;
+}
+.split-pane-editor .ProseMirror .md-heading-syntax-hidden {
+  display: none;
+}
+
+/* 노트 패널 내부 검색(Ctrl+F, InNoteSearch.tsx) 매치 하이라이트 */
+.in-note-search-match {
+  background: rgb(250 204 21 / 0.35);
+  border-radius: 2px;
+}
+.in-note-search-match-active {
+  background: rgb(var(--primary) / 0.45);
+}
+
+/* 커서가 위치한 줄 → 마크다운 소스 표시 (Obsidian Live Preview)
+   blockquote는 소스 표시를 위해 스타일을 초기화한다.            */
+
+.split-pane-editor .ProseMirror blockquote.md-source-active {
+  border-left: none !important;
+  padding-left: 0 !important;
+  font-style: normal !important;
+  color: rgb(var(--txt2)) !important;
+  margin: 0 !important;
+}
+
+/* ── 인라인 코드 backtick 마커 (Live Preview cursor 위치) ───── */
+
+.split-pane-editor .ProseMirror .md-code-marker {
+  color: rgb(var(--txt3));
+  opacity: 0.6;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9em;
+  user-select: none;
+  pointer-events: none;
+}
+
+.split-pane-editor .ProseMirror .inline-continue-preview {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.3rem;
+  margin-inline: 0.2rem;
+  padding: 0.05rem 0.25rem;
+  border-radius: 0.375rem;
+  background: rgb(var(--primary) / 0.08);
+  color: rgb(var(--txt));
+  vertical-align: baseline;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.split-pane-editor .ProseMirror .inline-continue-preview--error {
+  background: rgb(239 68 68 / 0.12);
+  color: rgb(248 113 113);
+}
+
+.split-pane-editor .ProseMirror .inline-continue-preview__badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  background: rgb(var(--primary) / 0.14);
+  padding-inline: 0.25rem;
+  color: rgb(var(--primary));
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.split-pane-editor .ProseMirror .inline-continue-preview__text {
+  min-width: 0;
+  white-space: pre-wrap;
+}
+
+.split-pane-editor .ProseMirror .inline-continue-preview__controls {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.split-pane-editor .ProseMirror .inline-continue-preview__button {
+  display: inline-grid;
+  width: 1.15rem;
+  height: 1.15rem;
+  place-items: center;
+  border-radius: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.split-pane-editor .ProseMirror .inline-continue-preview__button--accept {
+  background: rgb(var(--primary));
+  color: white;
+}
+
+.split-pane-editor .ProseMirror .inline-continue-preview__button--accept:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+
+.split-pane-editor .ProseMirror .inline-continue-preview__button--cancel {
+  color: rgb(var(--txt3));
+}
+
+.split-pane-editor .ProseMirror .inline-continue-preview__button--cancel:hover {
+  background: rgb(var(--surface2) / 0.8);
+  color: rgb(var(--txt));
+}
+
+.split-pane-editor .ProseMirror .inline-continue-preview__spinner {
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: 0 0 auto;
+  border: 1.5px solid rgb(var(--primary) / 0.24);
+  border-top-color: rgb(var(--primary));
+  border-radius: 999px;
+  animation: inline-continue-spin 800ms linear infinite;
+}
+
+@keyframes inline-continue-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Split Demo 코드블록 NodeView ───────────────────────────── */
+
+/* NodeViewWrapper 자체 여백 제거 (wrapper div의 기본 margin 방지) */
+.split-pane-editor .ProseMirror .split-code-block {
+  display: block;
+}
+
+/* pre 내부 폰트 일관성 */
+.split-pane-editor .ProseMirror .split-code-block pre {
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+/* tiptap-note-content의 기본 pre 스타일 무력화 (CodeBlockLowlight NodeView가 직접 렌더링)
+   padding은 NodeView의 inline style이 담당하므로 여기서는 설정하지 않음 */
+.split-pane-editor.tiptap-note-content .ProseMirror .split-code-block pre {
+  background: transparent;
+  border-radius: 0;
+  margin: 0;
+}
+
+/* ── 다단 컬럼 블록 (우클릭 → N단으로 나누기) ──────────────────── */
+
+.split-pane-editor .ProseMirror [data-type="column-list"],
+.share-content [data-type="column-list"] {
+  display: flex;
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+
+.split-pane-editor .ProseMirror [data-type="column"],
+.share-content [data-type="column"] {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.split-pane-editor .ProseMirror [data-type="column"] {
+  padding: 0.25rem 0.6rem;
+  border: 1px dashed rgb(var(--line) / 0.4);
+  border-radius: 0.5rem;
+}
+
+.split-pane-editor .ProseMirror [data-type="column"] > *:last-child,
+.share-content [data-type="column"] > *:last-child {
+  margin-bottom: 0;
+}
+
+.split-pane-editor .ProseMirror [data-type="column"] {
+  position: relative;
+}
+
+.split-column-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -9px;
+  width: 10px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 5;
+}
+
+.split-column-resize-handle::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: rgb(var(--line) / 0.5);
+  border-radius: 1px;
+}
+
+.split-column-resize-handle:hover::after {
+  background: rgb(var(--primary));
+}
+
+.split-column:last-child .split-column-resize-handle {
+  display: none;
+}
+
+/* ── 드래그 핸들(블록 이동) ──────────────────────────────────── */
+
+.split-drag-handle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  width: 18px;
+  height: 22px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1;
+  color: rgb(var(--txt3));
+  cursor: grab;
+  user-select: none;
+  z-index: 1500;
+}
+
+.split-drag-handle:hover {
+  background: rgb(var(--surface2) / 0.7);
+  color: rgb(var(--txt));
+}
+
+.split-drag-indicator {
+  display: none;
+  position: fixed;
+  height: 3px;
+  background: rgb(var(--primary));
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 1500;
+}
+
+/* 네이티브 드래그의 "커서를 따라다니는 반투명 미리보기"를 흉내낸다 — 우리 드래그는 일반
+   마우스 이벤트 기반이라 브라우저가 기본으로 그려주는 고스트가 없다. */
+.split-drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2100;
+  opacity: 0.88;
+  transform: rotate(-2deg) scale(0.96);
+  max-height: 220px;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: rgb(var(--surface));
+  box-shadow: 0 14px 30px -8px rgba(2, 6, 23, 0.55), 0 0 0 1px rgb(var(--border) / 0.35);
+}
+
+.split-drag-ghost-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  color: rgb(var(--txt3));
+  font-size: 12px;
+}
+
+.split-drag-ghost-fallback {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: rgb(var(--txt2));
+}
+
+/* ── Heading Fold (접기/펼치기) ──────────────────────────────── */
+
+/* Heading에 position: relative → chevron absolute 기준점 */
+.split-pane-editor .ProseMirror h1,
+.split-pane-editor .ProseMirror h2,
+.split-pane-editor .ProseMirror h3,
+.split-pane-editor .ProseMirror h4 {
+  position: relative;
+}
+
+/* Chevron 버튼 — absolute 배치로 레이아웃 공간 차지하지 않음
+   heading text와 paragraph text의 시작 위치가 동일하게 유지됨 */
+.split-pane-editor .ProseMirror .hf-btn {
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: rgb(var(--txt3));
+  opacity: 0;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.15s, color 0.12s;
+  border-radius: 3px;
+}
+
+/* heading에 마우스 올리면 chevron 표시 */
+.split-pane-editor .ProseMirror h1:hover .hf-btn,
+.split-pane-editor .ProseMirror h2:hover .hf-btn,
+.split-pane-editor .ProseMirror h3:hover .hf-btn,
+.split-pane-editor .ProseMirror h4:hover .hf-btn {
+  opacity: 0.45;
+}
+
+/* chevron 자체에 hover → 선명하게 */
+.split-pane-editor .ProseMirror .hf-btn:hover {
+  opacity: 0.9 !important;
+  color: rgb(var(--primary));
+}
+
+/* 접힌 헤딩: chevron을 항상 표시 (숨겨진 콘텐츠 있음 표시)
+   — 같은 specificity이므로 이 규칙이 뒤에 위치해 hover 규칙을 덮어씀 */
+.split-pane-editor .ProseMirror h1.hf-heading-collapsed .hf-btn,
+.split-pane-editor .ProseMirror h2.hf-heading-collapsed .hf-btn,
+.split-pane-editor .ProseMirror h3.hf-heading-collapsed .hf-btn,
+.split-pane-editor .ProseMirror h4.hf-heading-collapsed .hf-btn {
+  opacity: 0.6;
+}
+
+/* 접힌 헤딩: 뒤에 '···' 표시 */
+.split-pane-editor .ProseMirror .hf-heading-collapsed::after {
+  content: " ···";
+  font-size: 0.62em;
+  font-weight: 400;
+  color: rgb(var(--txt3));
+  opacity: 0.45;
+  vertical-align: middle;
+  letter-spacing: 0.06em;
+}
+
+/* 읽기 모드: heading hover 시 살짝만 표시 */
+.split-pane-editor .ProseMirror[contenteditable="false"] h1:hover .hf-btn,
+.split-pane-editor .ProseMirror[contenteditable="false"] h2:hover .hf-btn,
+.split-pane-editor .ProseMirror[contenteditable="false"] h3:hover .hf-btn,
+.split-pane-editor .ProseMirror[contenteditable="false"] h4:hover .hf-btn {
+  opacity: 0.25;
+}
+
+.split-pane-editor .ProseMirror[contenteditable="false"] .hf-btn:hover {
+  opacity: 0.55 !important;
+}
+
+/* 언어 선택 드롭다운 스크롤바 */
+.split-code-lang-list::-webkit-scrollbar { width: 4px; }
+.split-code-lang-list::-webkit-scrollbar-track { background: transparent; }
+.split-code-lang-list::-webkit-scrollbar-thumb {
+  background: rgb(var(--line) / 0.45);
+  border-radius: 2px;
+}
+.split-code-lang-list::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--line) / 0.8);
+}
+
+/* ── TipTap Code Test Editor ────────────────────────────────── */
+
+.tiptap-code-content .ProseMirror {
+  outline: none;
+  min-height: 360px;
+}
+
+.tiptap-code-content .ProseMirror > * + * {
+  margin-top: 0.5em;
+}
+
+.tiptap-code-content .ProseMirror p {
+  line-height: 1.75;
+  color: rgb(var(--txt2));
+}
+
+.tiptap-code-content .ProseMirror .is-editor-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: rgb(var(--txt3));
+  pointer-events: none;
+  height: 0;
+}
+
+.tiptap-code-content--light .ProseMirror p {
+  color: #475569;
+}
+
+/* ── highlight.js token colors ──────────────────────────────── */
+/*
+ * WHY: Transparent background lets the <pre> wrapper (bg-surface2/50)
+ * control the code block color. light/dark adapts via CSS variable swaps.
+ */
+
+.hljs {
+  background: transparent;
+  color: rgb(var(--txt));
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: rgb(var(--txt3));
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #c084fc;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr {
+  color: #fb923c;
+}
+
+.hljs-string,
+.hljs-doctag {
+  color: #4ade80;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id,
+.hljs-title.class_,
+.hljs-title.function_ {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.hljs-type,
+.hljs-class .hljs-title {
+  color: #f472b6;
+}
+
+.hljs-tag,
+.hljs-name,
+.hljs-attribute {
+  color: #34d399;
+}
+
+.hljs-regexp,
+.hljs-link {
+  color: #22d3ee;
+}
+
+.hljs-symbol,
+.hljs-bullet {
+  color: #e879f9;
+}
+
+.hljs-built_in,
+.hljs-builtin-name {
+  color: #38bdf8;
+}
+
+.hljs-meta {
+  color: rgb(var(--txt3));
+  font-weight: 600;
+}
+
+.hljs-deletion {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+}
+
+.hljs-addition {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+}
+
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }
+
+/* Light mode hljs overrides */
+html.light .hljs {
+  color: #1e293b;
+}
+
+html.light .hljs-comment,
+html.light .hljs-quote {
+  color: #64748b;
+}
+
+html.light .hljs-keyword,
+html.light .hljs-selector-tag {
+  color: #7c3aed;
+}
+
+html.light .hljs-number,
+html.light .hljs-literal {
+  color: #c2410c;
+}
+
+html.light .hljs-string,
+html.light .hljs-doctag {
+  color: #16a34a;
+}
+
+html.light .hljs-title,
+html.light .hljs-section,
+html.light .hljs-title.class_,
+html.light .hljs-title.function_ {
+  color: #1d4ed8;
+}
+
+html.light .hljs-type,
+html.light .hljs-class .hljs-title {
+  color: #be185d;
+}
+
+html.light .hljs-tag,
+html.light .hljs-name,
+html.light .hljs-attribute {
+  color: #047857;
+}
+
+html.light .hljs-regexp,
+html.light .hljs-link {
+  color: #0891b2;
+}
+
+html.light .hljs-built_in {
+  color: #0369a1;
+}
+
+html.light .hljs-deletion {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+html.light .hljs-addition {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* BlockNote 관련 CSS는 BlockNote/Mantine 패키지 제거(components/editor/BlockNoteEditor.tsx
+   삭제)와 함께 정리됨 — 더 이상 어떤 페이지에서도 .bn-* 클래스가 렌더링되지 않는다. */
+
+/* ── 토글 블록 (ToggleNode) ─────────────────────────────────────────── */
+
+.brainx-toggle {
+  border-radius: 6px;
+  margin: 2px 0;
+}
+
+.brainx-toggle__header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+  padding: 2px 4px 2px 2px;
+  border-radius: 4px;
+  cursor: default;
+}
+
+.brainx-toggle__header:hover {
+  background: rgba(var(--surface2), 0.4);
+}
+
+.brainx-toggle__chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  color: rgb(var(--txt3));
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.1s;
+}
+
+.brainx-toggle__chevron:hover {
+  background: rgba(var(--surface2), 0.6);
+  color: rgb(var(--txt));
+}
+
+.brainx-toggle__chevron-icon {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.brainx-toggle__summary {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(var(--txt));
+  cursor: text;
+  flex: 1;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.brainx-toggle__summary-input {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(var(--txt));
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  min-width: 0;
+}
+
+.brainx-toggle__content {
+  margin-left: 24px;
+  padding-left: 8px;
+  border-left: 2px solid rgba(var(--line), 0.4);
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.brainx-toggle__content > div > * + * {
+  margin-top: 4px;
+}
+
+.brainx-toggle__summary--placeholder {
+  color: rgb(var(--txt3));
+  font-weight: 400;
+}
+
+.brainx-toggle__content-placeholder::before {
+  content: "텍스트를 입력하세요...";
+  float: left;
+  height: 0;
+  color: rgb(var(--txt3));
+  pointer-events: none;
+}
+
+/* 접힌 상태에서는 내용 영역이 렌더되지 않으므로 별도 스타일 불필요 */

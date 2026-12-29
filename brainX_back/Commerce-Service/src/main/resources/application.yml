@@ -1,0 +1,92 @@
+server:
+  port: ${SERVER_PORT:8084}
+
+spring:
+  config:
+    import:
+    - optional:file:../.env[.properties]
+    - optional:file:../env/commerce-service.env[.properties]
+  application:
+    name: Commerce-Service
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: commerce-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${COMMERCE_DB_NAME:brainx_commerce}}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:change_me}
+    driver-class-name: ${DB_DRIVER:org.postgresql.Driver}
+  sql:
+    init:
+      mode: ${SPRING_SQL_INIT_MODE:always}
+      schema-locations:
+        - classpath:db/migration/V20260701_01__repair_billing_cycle_columns.sql
+        - classpath:db/migration/V20260702_01__add_plan_token_limit.sql
+        - classpath:db/migration/V20260702_02__update_plan_pricing_and_token_limits.sql
+        - classpath:db/migration/V20260702_03__switch_plan_limits_to_credits.sql
+        - classpath:db/migration/V20260702_04__rescale_credits_to_100_per_won.sql
+        - classpath:db/migration/V20260703_01__widen_token_usage_cost_precision.sql
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+brainx:
+  jwt:
+    secret: ${JWT_SECRET:replace_with_at_least_32_byte_secret}
+  service-token: ${SERVICE_TOKEN:local-service-token}
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:3000}
+  events:
+    outbox:
+      enabled: ${BRAINX_EVENTS_OUTBOX_ENABLED:false}
+      relay-delay-ms: ${BRAINX_EVENTS_OUTBOX_RELAY_DELAY_MS:2000}
+    consumer:
+      enabled: ${BRAINX_EVENTS_CONSUMER_ENABLED:false}
+      group-id: ${BRAINX_EVENTS_CONSUMER_GROUP_ID:commerce-service}
+      topic: ${BRAINX_EVENTS_TOPIC_TOKEN_USAGE_RECORDED_REQUESTED:brainx.knowledge.intelligence.token-usage-recorded-requested.v1}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE:http://localhost:8761/eureka/}
+  instance:
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    instance-id: ${spring.application.name}:${server.port}
+
+toss:
+  client-key: ${TOSS_CLIENT_KEY:your_toss_client_key}
+  secret-key: ${TOSS_SECRET_KEY:your_toss_secret_key}
+  confirm-url: ${TOSS_CONFIRM_URL:https://api.tosspayments.com/v1/payments/confirm}
+  cancel-url: ${TOSS_CANCEL_URL:https://api.tosspayments.com/v1/payments/%s/cancel}
+
+logging:
+  level:
+    com.brainx: DEBUG
+
+management:
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db
+        liveness:
+          include: livenessState
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
